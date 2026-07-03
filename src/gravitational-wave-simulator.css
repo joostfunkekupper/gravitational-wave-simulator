@@ -209,6 +209,22 @@
   line-height: 1.5;
   margin: 0;
 }
+.gw-link {
+  color: #7EF0D4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(126, 240, 212, 0.4);
+  transition: text-decoration-color 120ms ease;
+}
+.gw-link:hover,
+.gw-link:focus-visible {
+  text-decoration-color: #7EF0D4;
+}
+.gw-link:focus-visible {
+  outline: 2px solid #7EF0D4;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 .gw-exag {
   font-family: 'IBM Plex Mono', monospace;
   color: #F2C46A;

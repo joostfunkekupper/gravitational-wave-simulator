@@ -148,10 +148,19 @@ export default function ControlsPanel({
       </div>
 
       <p className="gw-note">
-        Amplitudes are anchored to GW150914 and scale with chirp mass, wave
-        frequency and 1/distance. The wobble you see is log-scaled: every step
-        closer or heavier looks visibly stronger, while the readouts report
-        the true (usually microscopic) strain.
+        Amplitudes are anchored to{" "}
+        <a
+          className="gw-link"
+          href="https://en.wikipedia.org/wiki/GW150914"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GW150914
+        </a>
+        {" "}and scale with chirp mass, wave frequency and 1/distance. The
+        wobble you see is log-scaled: every step closer or heavier looks
+        visibly stronger, while the readouts report the true (usually
+        microscopic) strain.
       </p>
     </aside>
   );
