@@ -52,7 +52,7 @@ npm run preview  # serve the production build locally
 npm run lint     # run ESLint
 ```
 
-The app entry is [src/main.jsx](src/main.jsx), and the entire simulator lives in a single component at [src/gravitational-wave-simulator.jsx](src/gravitational-wave-simulator.jsx).
+The app entry is [src/main.jsx](src/main.jsx). The simulator itself is composed of a small React shell, a canvas-animation hook, a couple of pure-function modules, and a handful of presentational components under [src/components/](src/components/).
 
 ## Project layout
 
@@ -61,10 +61,28 @@ The app entry is [src/main.jsx](src/main.jsx), and the entire simulator lives in
 ├── public/                                 Static assets (favicon, icons)
 ├── src/
 │   ├── main.jsx                            React root
-│   └── gravitational-wave-simulator.jsx    Physics, canvas rendering, and UI
+│   ├── index.css                           Global page styles
+│   ├── gravitational-wave-simulator.jsx    Top-level component: state + composition
+│   ├── gravitational-wave-simulator.css    Simulator-specific styles (imported by the component)
+│   ├── physics.js                          Constants, chirp mass, peak strain, detectability, presets
+│   ├── format.js                           Number and unit formatting helpers
+│   ├── useSimulatorAnimation.js            Canvas rAF loop + inspiral→chirping→ringdown state machine
+│   └── components/
+│       ├── SimulatorStage.jsx              Canvas + strain-chart layout wrapper
+│       ├── ControlsPanel.jsx               Right-hand aside: sliders, presets, buttons
+│       ├── RangeControl.jsx                Reusable labelled slider
+│       └── Readouts.jsx                    Numeric read-outs grid
 ├── vite.config.js
 └── eslint.config.js
 ```
+
+### Where each concern lives
+
+- **Physics** — [src/physics.js](src/physics.js) holds the anchor constants, `chirpMass`, `peakStrain`, `visualStrain` (the log-compressed mapping between real and on-screen strain), `detectability`, and `DISTANCE_PRESETS`. Pure functions, no React.
+- **Formatting** — [src/format.js](src/format.js) exposes `fmtSci`, `fmtLength`, and `fmtDistance` for the read-outs. Also pure.
+- **Animation** — [src/useSimulatorAnimation.js](src/useSimulatorAnimation.js) is a custom hook that owns the canvas refs, the `ResizeObserver`, the `requestAnimationFrame` loop, the strain buffer, and the `inspiral → chirping → ringdown → merged` state machine. It exposes `triggerMerger`, `resetSystem`, `running`/`setRunning`, `eventState`, and a `sync(next)` function that lets the component push live physics into the loop without re-creating it.
+- **Component shell** — [src/gravitational-wave-simulator.jsx](src/gravitational-wave-simulator.jsx) owns the user-facing state (masses, spin, frequency, log-distance), computes derived physics with `useMemo`, and composes `SimulatorStage` + `ControlsPanel`.
+- **Styles** — [src/gravitational-wave-simulator.css](src/gravitational-wave-simulator.css) is imported by the component and picked up by Vite's CSS pipeline.
 
 ## Caveats
 
